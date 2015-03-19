@@ -2,45 +2,44 @@ Here are the major players in the Zomic processing chain.  The process falls in 
 
 ## Part 1:
 
-com.vzome.core.zomic.parser.Parser
+- com.vzome.core.zomic.parser.Parser
 
-   instantiates processing chain: ZomicParser -> ANTLRContentSupplier -> XML2AST
-   parse method produces an AST,
+    instantiates processing chain: ZomicParser -> ANTLRContentSupplier -> XML2AST parse method produces an AST,
 
-com.vzome.core.antlr.ANTLR2XML
+- com.vzome.core.antlr.ANTLR2XML
 
-   interface for “XML content” events produces by ZomicParser
+    interface for “XML content” events produces by ZomicParser
 
-com.vzome.core.antlr.ANTLRContentSupplier
+- com.vzome.core.antlr.ANTLRContentSupplier
 
-   implementation of ANTLR2XML that produces generic SAX events
+    implementation of ANTLR2XML that produces generic SAX events
 
-com.vzome.core.zomic.parser.XML2AST
+- com.vzome.core.zomic.parser.XML2AST
 
-   handles SAX events, produces the Zomic AST
+    handles SAX events, produces the Zomic AST
 
-com.vzome.core.zomic.program.Anything, etc.
+- com.vzome.core.zomic.program.Anything, etc.
 
     AST classes, and Visitor interface for them
 
 
 ## Part 2:
 
-com.vzome.core.zomic.Interpreter
+- com.vzome.core.zomic.Interpreter
 
-   a Visitor implementation that passes events to a ZomicEventHandler
+    a Visitor implementation that passes events to a ZomicEventHandler
 
-com.vzome.core.render.ZomicEventHandler
+- com.vzome.core.render.ZomicEventHandler
 
-   interface for the Zomic virtual machine abstraction
+    interface for the Zomic virtual machine abstraction
 
-com.vzome.core.render.AbstractZomicEventHandler
+- com.vzome.core.render.AbstractZomicEventHandler
 
    base implementation of ZomicEventHandler, with two subclasses
 
-com.vzome.core.commands.ZomicVirtualMachine
+- com.vzome.core.commands.ZomicVirtualMachine
 
-   subclass of AbstractZomicEventHandler that drives model changes captured in a command
+    subclass of AbstractZomicEventHandler that drives model changes captured in a command
 
 
 ## Adopting ANTLR 4.x:
