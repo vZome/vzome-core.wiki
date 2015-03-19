@@ -1,4 +1,4 @@
-Here are the major players in the Zomic processing chain.  The process falls in two halves.  The first part goes from bytes to an abstract syntax tree (AST).  The second part visits that AST to drive a virtual machine that effects changes on the core vZome model.
+Here are the major players in the Zomic processing chain.  The process falls in two halves.  The first part goes from bytes to an abstract syntax tree (AST).  The bytes are parsed by ZomicParser, an ANTLR parser generated from zomic.g.  The second part visits that AST to drive a virtual machine that effects changes on the core vZome model.
 
 ### Part 1:
 
