@@ -1,5 +1,7 @@
 Here are the major players in the Zomic processing chain.  The process falls in two halves.  The first part goes from bytes to an abstract syntax tree (AST).  The bytes are parsed by ZomicParser, an ANTLR parser generated from zomic.g.  The second part visits that AST to drive a virtual machine that effects changes on the core vZome model.
 
+Note that the two halves can be separated in terms of when they occur.  The AST produced by parsing can be held in memory and processed much later by some Visitor implementation.
+
 ### Part 1:
 
 - **com.vzome.core.zomic.parser.Parser**
